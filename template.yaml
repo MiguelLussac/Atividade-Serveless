@@ -1,0 +1,29 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Rota Vital - funcao serverless que gera a guia de transporte de uma requisicao
+
+Globals:
+  Function:
+    Timeout: 3
+
+Resources:
+  GuiaFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: hello_world/
+      Handler: app.lambda_handler
+      Runtime: python3.12
+      MemorySize: 128
+      Architectures:
+        - x86_64
+      Events:
+        Guias:
+          Type: Api
+          Properties:
+            Path: /guias
+            Method: post
+
+Outputs:
+  GuiasApi:
+    Description: URL do API Gateway (stage Prod)
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/guias/"
